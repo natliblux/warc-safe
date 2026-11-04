@@ -13,7 +13,7 @@ Since June 2026, `warc-safe` is compatible with the Solr field enrichment featur
 
 # Installation
 
-Please use Python 3.9+. You can install the requirements as usual:
+Please use Python 3.11+. You can install the requirements as usual:
 
     pip install -r requirements.txt
     
@@ -26,6 +26,10 @@ The first setup of `clamd` requires you to stop, update and start the service:
     systemctl stop clamav-freshclam
     freshclam
     systemctl start clamav-freshclam
+    
+Then make sure that the daemon is running:
+
+    service clamav-daemon status
 
 
 # Usage

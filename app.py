@@ -17,13 +17,13 @@ sys.path.append('server')
 from server import app
 
 # The version of this app
-app_version = "1.3 (18.05.2026)"
+app_version = "1.4 (04.11.2026)"
 
 if __name__ == '__main__':
     
     # Parse CLI args
     parser = argparse.ArgumentParser()
-    parser.add_argument("-s", "--server", type=int, help="Start the server on the given port.")
+    parser.add_argument("-p", "--port", type=int, help="Start the server on the given port.")
     parser.add_argument("-tn", "--test-nsfw", type=str, help="Test a WARC file for NSFW content. The WARC can be compressed or uncompressed.")
     parser.add_argument("-ta", "--test-av", type=str, help="Test a WARC file for viruses. The WARC can be compressed or uncompressed.")
     parser.add_argument("-o", "--offset", type=int, help="The offest of the record in the WARC file that should be tested.")
@@ -35,8 +35,8 @@ if __name__ == '__main__':
     args = parser.parse_args()
     results = {}
     
-    if args.server:
-        server_port = args.server
+    if args.port:
+        server_port = args.port
         server_host = args.host
         print(f"Starting the server on: {server_host}:{server_port}")
         app.run(debug=False, host=server_host, port=server_port, threaded=True)
