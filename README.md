@@ -63,7 +63,7 @@ If you want to scan a single record in a WARC file, starting at a specific offse
 
 You can start the application as a server like so:
 
-    python app.py --host <host> --server <port>
+    python app.py --host <host> --port <port>
 
 If not specified, the `host` will be set to `0.0.0.0` by default.
 
